@@ -10,6 +10,8 @@
 #include "Shapes/Cone.h"
 #include "Shapes/Cylinder.h"
 
+#include "OBJ_Loader.h"
+
 class TutorialScene : public Skateboard::Scene {
 public:
 	explicit TutorialScene(const std::string& name);
@@ -24,6 +26,8 @@ public:
 
 
 	void renderSkybox();
+	void meshSetup(objl::Mesh& mesh, CMP203::InstanceData& data);
+
 private:
 	shapeLibrary shapeLibrary;
 	Cube room;
@@ -36,6 +40,13 @@ private:
 	newCamera camera1;
 
 	std::vector<CMP203::Light> SceneLights;
+
+	objl::Loader objLoader;
+	objl::Mesh crateMesh;
+	CMP203::InstanceData crateData;
+
+	objl::Mesh choombahMesh;
+	CMP203::InstanceData choombahData;
 
 	bool bWireframe = false;
 	CMP203::Renderer203 Renderer;

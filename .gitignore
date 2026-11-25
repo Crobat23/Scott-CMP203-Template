@@ -370,3 +370,7 @@ FodyWeavers.xsd
 ![Vv]endor/[Bb]in/
 ![Vv]endor/**/x64/
 /GameApp/libraries
+
+# Unignore assets
+!/GameApp/assets/models/**/*.obj
+!/GameApp/assets/models/*.obj

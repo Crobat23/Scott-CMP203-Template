@@ -37,4 +37,5 @@ private:
 	std::vector<CMP203::Vertex> vertices;
 	std::vector<uint32_t> indices;
 	CMP203::InstanceData transformData;
+
 };

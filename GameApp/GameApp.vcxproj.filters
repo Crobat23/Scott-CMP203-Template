@@ -19,6 +19,7 @@
     <ClInclude Include="src\Shapes\Disc.h" />
     <ClInclude Include="src\Shapes\Cone.h" />
     <ClInclude Include="src\Shapes\Cylinder.h" />
+    <ClInclude Include="src\OBJ_Loader.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\GameApp.cpp" />

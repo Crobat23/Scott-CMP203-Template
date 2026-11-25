@@ -4,6 +4,9 @@
 #include "TutorialScene.h"
 
 #include <iostream>
+#include <locale>
+#include <codecvt>
+
 
 #include "Skateboard/Application.h"
 #include "Skateboard/Platform.h"
@@ -60,6 +63,20 @@ TutorialScene::TutorialScene(const std::string& name):
 	AssetManager::LoadTexture(L"assets/crate.dds", "Crate");
 	AssetManager::LoadTexture(L"assets/stone.dds", "Stone");
 	AssetManager::LoadTexture(L"assets/skybox_cube.dds", "Sky");
+
+	//Load Models
+	if (objLoader.LoadFile("./assets/models/Crate.obj"))
+	{
+		crateMesh = objLoader.LoadedMeshes[0];
+		meshSetup(crateMesh, crateData);
+	}
+	else std::cout << "Crate load failed";
+	if (objLoader.LoadFile("./assets/models/Choomba.obj"))
+	{
+		choombahMesh = objLoader.LoadedMeshes[1];
+		meshSetup(choombahMesh, choombahData);
+	}
+	else std::cout << "Choombah load failed";
 
 	//Setup Room
 	std::vector<float3> roomColours = { float3(0.f,0.f,1.f), float3(0.f,1.f,0.f), float3(1.f,0.f,0.f), float3(1.f,0.f,1.f), float3(1.f,1.f,1.f), float3(0.5f,0.5f,0.5f) };
@@ -162,6 +179,9 @@ void TutorialScene::OnRender()
 		shapeLibrary.drawTriangle(Renderer, float4(1.0f, 1.0f, 0.0f, 0.5f), triangleScale, float3(triangleTransform[0], triangleTransform[1], triangleTransform[2]), triangleRotate);
 	}
 
+	Renderer.DrawVertices(crateMesh.Vertices.data(), crateMesh.Vertices.size(), crateMesh.Indices.data(), crateMesh.Indices.size(), &crateData);
+	Renderer.DrawVertices(choombahMesh.Vertices.data(), choombahMesh.Vertices.size(), choombahMesh.Indices.data(), choombahMesh.Indices.size(), &choombahData);
+
 	Renderer.End();
 }
 
@@ -174,6 +194,21 @@ void TutorialScene::renderSkybox()
 
 	Renderer.SetPipelineFlags(CMP203::LIT);
 	Renderer.SetPipelineFlags(CMP203::DEPTH_TEST);
+}
+
+void TutorialScene::meshSetup(objl::Mesh& mesh, CMP203::InstanceData& data)
+{
+	std::reverse(mesh.Indices.begin(), mesh.Indices.end());
+	for (int i = 0; i < mesh.Vertices.size(); i++)
+	{
+		mesh.Vertices.at(i).Normal *= -1;
+		mesh.Vertices.at(i).UV.y = 1 - mesh.Vertices.at(i).UV.y;
+	}
+	std::string fileLocation = "./assets/models/" + mesh.MeshMaterial.name + ".dds";
+	std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>> converter;
+	std::wstring wide = converter.from_bytes(fileLocation);
+	AssetManager::LoadTexture( wide.data(), mesh.MeshMaterial.name);
+	data.TextureIndex = AssetManager::GetTexture(mesh.MeshMaterial.name)->GetViewIndex();
 }
 
 void TutorialScene::OnEvent(Event& e)

@@ -185,6 +185,7 @@ IF EXIST "$(OutDir)assets\" $(SKTBD_ENGINE_DIR)\Platform\Windows\batch\ConvertTe
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\OBJ_Loader.h" />
     <ClInclude Include="src\Shapes\Cylinder.h" />
     <ClInclude Include="src\Shapes\Cone.h" />
     <ClInclude Include="src\Shapes\Disc.h" />
