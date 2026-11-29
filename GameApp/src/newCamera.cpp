@@ -44,10 +44,37 @@ void newCamera::updatePosition(char direction, Skateboard::TimeManager* time)
 	}
 }
 
+
+void newCamera::updatePosition(char direction) //Move without deltatime (ew)
+{
+	switch (direction)
+	{
+	case ('W'):
+		position += camForward * moveSpeed * moveConst;
+		break;
+	case ('S'):
+		position -= camForward * moveSpeed * moveConst;
+		break;
+	case ('A'):
+		position -= camRight * moveSpeed * moveConst;
+		break;
+	case ('D'):
+		position += camRight * moveSpeed * moveConst;
+		break;
+	}
+}
+
 void newCamera::setAngle(int2 mouseDeltas, Skateboard::TimeManager* time)
 {
 	angle[1] += mouseDeltas.x * time->DeltaTime() * rotateSpeed;
 	angle[0] -= mouseDeltas.y * time->DeltaTime() * rotateSpeed;
+	updateUnitVectors(angle[0], angle[1], angle[2]);
+}
+
+void newCamera::setAngle(int2 mouseDeltas)
+{
+	angle[1] += mouseDeltas.x * moveConst * rotateSpeed;
+	angle[0] -= mouseDeltas.y * moveConst * rotateSpeed;
 	updateUnitVectors(angle[0], angle[1], angle[2]);
 }
 

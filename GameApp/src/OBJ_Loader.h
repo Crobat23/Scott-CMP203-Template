@@ -691,17 +691,19 @@ namespace objl
 			for (int i = 0; i < MeshMatNames.size(); i++)
 			{
 				std::string matname = MeshMatNames[i];
-
+				int foundIndex = 0;
 				// Find corresponding material name in loaded materials
 				// when found copy material variables into mesh material
 				for (int j = 0; j < LoadedMaterials.size(); j++)
 				{
 					if (LoadedMaterials[j].name == matname)
 					{
-						LoadedMeshes[i].MeshMaterial = LoadedMaterials[j];
-						break;
+						foundIndex = j;
+						//LoadedMeshes[i].MeshMaterial = LoadedMaterials[j];
+						//break;
 					}
 				}
+				LoadedMeshes[i].MeshMaterial = LoadedMaterials[foundIndex];
 			}
 
 			if (LoadedMeshes.empty() && LoadedVertices.empty() && LoadedIndices.empty())

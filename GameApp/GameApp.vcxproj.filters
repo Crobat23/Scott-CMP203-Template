@@ -20,6 +20,7 @@
     <ClInclude Include="src\Shapes\Cone.h" />
     <ClInclude Include="src\Shapes\Cylinder.h" />
     <ClInclude Include="src\OBJ_Loader.h" />
+    <ClInclude Include="src\LoadedModel.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\GameApp.cpp" />
@@ -33,6 +34,7 @@
     <ClCompile Include="src\Shapes\Disc.cpp" />
     <ClCompile Include="src\Shapes\Cone.cpp" />
     <ClCompile Include="src\Shapes\Cylinder.cpp" />
+    <ClCompile Include="src\LoadedModel.cpp" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="src\CMP203\Shaders\CMP203_NormalGS_GS.hlsl">

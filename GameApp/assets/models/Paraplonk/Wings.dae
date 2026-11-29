@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <asset>
+    <contributor>
+      <author>Blender User</author>
+      <authoring_tool>Blender 4.0.1 commit date:2023-11-16, commit time:16:40, hash:d0dd92834a08</authoring_tool>
+    </contributor>
+    <created>2025-05-07T14:07:10</created>
+    <modified>2025-05-07T14:07:10</modified>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="wingMt-effect">
+      <profile_COMMON>
+        <newparam sid="nokonoko_wing01a_png-surface">
+          <surface type="2D">
+            <init_from>nokonoko_wing01a_png</init_from>
+          </surface>
+        </newparam>
+        <newparam sid="nokonoko_wing01a_png-sampler">
+          <sampler2D>
+            <source>nokonoko_wing01a_png-surface</source>
+          </sampler2D>
+        </newparam>
+        <technique sid="common">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1</color>
+            </emission>
+            <diffuse>
+              <texture texture="nokonoko_wing01a_png-sampler" texcoord="Mesh0-geometry-TEXCOORD"/>
+            </diffuse>
+            <reflectivity>
+              <float sid="specular">1</float>
+            </reflectivity>
+            <index_of_refraction>
+              <float sid="ior">1.45</float>
+            </index_of_refraction>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_images>
+    <image id="nokonoko_wing01a_png" name="nokonoko_wing01a_png">
+      <init_from>nokonoko_wing01a.png</init_from>
+    </image>
+  </library_images>
+  <library_materials>
+    <material id="wingMt-material" name="wingMt">
+      <instance_effect url="#wingMt-effect"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="Mesh0-mesh" name="Mesh0">
+      <mesh>
+        <source id="Mesh0-mesh-positions">
+          <float_array id="Mesh0-mesh-positions-array" count="138">2.23196 4.2297 -15.4675 2.23196 5.34825 -16.9577 2.24675 2.55124 -9.037261 2.23196 6.3245 -16.6334 2.23196 6.50453 -15.5737 2.23196 2.25784 -13.9289 2.23196 2.84729 -16.1608 2.23196 3.79231 -16.384 2.23196 -0.142723 -11.6293 2.23196 0.243112 -12.3941 2.23196 0.889734 -14.3002 2.23196 1.78394 -14.8337 2.20273 2.55124 -9.037261 2.23196 0.771137 -11.9704 2.23196 5.78982 -9.792961 2.23196 5.94388 -13.4751 2.23196 4.35035 -4.05768 2.23196 3.17345 -3.17007 2.23196 5.44458 -6.08321 2.23196 1.766 -3.81569 2.23196 0.474344 -5.61782 2.23196 -0.18386 -8.12534 2.23196 0.1680859 -9.29826 -2.23196 6.3245 -16.6334 -2.23196 5.34825 -16.9577 -2.24675 2.55124 -9.037261 -2.23196 4.2297 -15.4675 -2.23196 3.79231 -16.384 -2.23196 2.84729 -16.1608 -2.23196 6.50453 -15.5737 -2.23196 5.94388 -13.4751 -2.23196 2.25784 -13.9289 -2.23196 1.78394 -14.8337 -2.23196 0.243112 -12.3941 -2.23196 -0.142723 -11.6293 -2.23196 0.889734 -14.3002 -2.20273 2.55124 -9.037261 -2.23196 0.771137 -11.9704 -2.23196 5.78982 -9.792961 -2.23196 1.766 -3.81569 -2.23196 3.17345 -3.17007 -2.23196 4.35035 -4.05768 -2.23196 0.474344 -5.61782 -2.23196 5.44458 -6.08321 -2.23196 -0.18386 -8.12534 -2.23196 0.1680859 -9.29826</float_array>
+          <technique_common>
+            <accessor source="#Mesh0-mesh-positions-array" count="46" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Mesh0-mesh-normals">
+          <float_array id="Mesh0-mesh-normals-array" count="138">0.004841327 -0.3709506 -0.92864 7.06491e-4 -0.1452443 -0.9893956 0.9999998 -6.42529e-4 2.42268e-4 6.90021e-4 0.6976779 -0.7164113 0.001430094 0.9969907 -0.07750815 0.01215296 -0.4685233 -0.8833676 9.50247e-4 -0.5548285 -0.8319643 7.46858e-4 0.3670093 -0.930217 0.001877486 -0.9672998 -0.253629 0.001293957 -0.320809 -0.9471431 0.001209199 -0.7678881 -0.6405829 9.40297e-4 0.1609488 -0.9869624 -0.9999991 -0.001269876 4.78813e-4 0.01149153 0.08787935 -0.9960649 0.002227008 0.9980386 0.062563 0.003400981 0.9729807 0.2308619 0.001348137 0.7189965 0.6950125 9.36088e-4 0.1073048 0.9942258 0.001713633 0.9400138 0.3411324 0.001318275 -0.5792645 0.8151386 0.001874804 -0.8787682 0.4772451 0.002251565 -0.9995642 0.02943271 0.003519475 -0.9972176 -0.07446354 -6.90017e-4 0.6976822 -0.7164072 -7.01182e-4 -0.1452138 -0.9894001 -0.9999998 -6.42562e-4 2.42268e-4 -0.004841327 -0.3709506 -0.92864 -7.35799e-4 0.3669891 -0.930225 -9.38877e-4 -0.5548459 -0.8319527 -0.001430094 0.9969905 -0.07751065 -0.003400981 0.9729807 0.2308619 -0.01215296 -0.4685233 -0.8833676 -9.478e-4 0.1609407 -0.9869636 -0.001288115 -0.3208234 -0.9471382 -0.00187397 -0.9673004 -0.2536269 -0.00121355 -0.7678912 -0.6405792 0.9999991 -0.001269876 4.78813e-4 -0.01148593 0.08787012 -0.9960657 -0.002229809 0.9980386 0.06256318 -0.001318275 -0.5792602 0.8151417 -9.36086e-4 0.1073212 0.994224 -0.001350522 0.7189987 0.6950101 -0.001869738 -0.8787713 0.4772397 -0.001713693 0.9400135 0.341133 -0.002251565 -0.9995643 0.02943271 -0.003519475 -0.9972175 -0.07446348</float_array>
+          <technique_common>
+            <accessor source="#Mesh0-mesh-normals-array" count="46" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Mesh0-mesh-map-0">
+          <float_array id="Mesh0-mesh-map-0-array" count="504">0.856877 0.64931 0.970768 0.790595 0.406469 0.49973 0.406469 0.49973 0.970768 0.790595 0.9608 0.925952 0.406469 0.49973 0.9608 0.925952 0.891658 0.958328 0.406469 0.49973 0.72936 0.392173 0.886745 0.455903 0.406469 0.49973 0.886745 0.455903 0.913247 0.582947 0.913247 0.582947 0.856877 0.64931 0.406469 0.49973 0.545409 0.08229678 0.601575 0.129172 0.406469 0.49973 0.73773 0.203101 0.784498 0.320927 0.406469 0.49973 0.72936 0.392173 0.406469 0.49973 0.784498 0.320927 0.9608 0.925952 0.970768 0.790595 0.443088 0.522881 0.913247 0.582947 0.886745 0.455903 0.443088 0.522881 0.856877 0.64931 0.913247 0.582947 0.443088 0.522881 0.891658 0.958328 0.9608 0.925952 0.443088 0.522881 0.72936 0.392173 0.784498 0.320927 0.443088 0.522881 0.579474 0.204224 0.73773 0.203101 0.406469 0.49973 0.493885 0.903854 0.406469 0.49973 0.743598 0.897533 0.743598 0.897533 0.406469 0.49973 0.891658 0.958328 0.406469 0.49973 0.601575 0.129172 0.579474 0.204224 0.856877 0.64931 0.443088 0.522881 0.970768 0.790595 0.743598 0.897533 0.891658 0.958328 0.443088 0.522881 0.579474 0.204224 0.601575 0.129172 0.443088 0.522881 0.443088 0.522881 0.601575 0.129172 0.545409 0.08229678 0.443088 0.522881 0.784498 0.320927 0.73773 0.203101 0.886745 0.455903 0.72936 0.392173 0.443088 0.522881 0.443088 0.522881 0.493885 0.903854 0.743598 0.897533 0.579474 0.204224 0.443088 0.522881 0.73773 0.203101 0.09036606 0.750338 0.01632428 0.596639 0.406469 0.49973 0.406469 0.49973 0.239995 0.884342 0.09036606 0.750338 0.406469 0.49973 0.01632428 0.596639 0.04268079 0.400175 0.04268079 0.400175 0.148286 0.210906 0.406469 0.49973 0.04268079 0.400175 0.01632428 0.596639 0.443088 0.522881 0.443088 0.522881 0.01632428 0.596639 0.09036606 0.750338 0.148286 0.210906 0.04268079 0.400175 0.443088 0.522881 0.406469 0.49973 0.493885 0.903854 0.239995 0.884342 0.406469 0.49973 0.148286 0.210906 0.309067 0.102674 0.39229 0.141909 0.545409 0.08229678 0.406469 0.49973 0.406469 0.49973 0.309067 0.102674 0.39229 0.141909 0.443088 0.522881 0.09036606 0.750338 0.239995 0.884342 0.148286 0.210906 0.443088 0.522881 0.309067 0.102674 0.309067 0.102674 0.443088 0.522881 0.39229 0.141909 0.39229 0.141909 0.443088 0.522881 0.545409 0.08229678 0.493885 0.903854 0.443088 0.522881 0.239995 0.884342 0.9608 0.925952 0.970768 0.790595 0.406469 0.49973 0.856877 0.64931 0.913247 0.582947 0.406469 0.49973 0.886745 0.455903 0.406469 0.49973 0.913247 0.582947 0.891658 0.958328 0.9608 0.925952 0.406469 0.49973 0.856877 0.64931 0.406469 0.49973 0.970768 0.790595 0.743598 0.897533 0.891658 0.958328 0.406469 0.49973 0.72936 0.392173 0.784498 0.320927 0.406469 0.49973 0.406469 0.49973 0.601575 0.129172 0.545409 0.08229678 0.406469 0.49973 0.784498 0.320927 0.73773 0.203101 0.72936 0.392173 0.406469 0.49973 0.886745 0.455903 0.856877 0.64931 0.970768 0.790595 0.443088 0.522881 0.72936 0.392173 0.886745 0.455903 0.443088 0.522881 0.443088 0.522881 0.886745 0.455903 0.913247 0.582947 0.443088 0.522881 0.970768 0.790595 0.9608 0.925952 0.856877 0.64931 0.443088 0.522881 0.913247 0.582947 0.443088 0.522881 0.9608 0.925952 0.891658 0.958328 0.73773 0.203101 0.784498 0.320927 0.443088 0.522881 0.579474 0.204224 0.601575 0.129172 0.406469 0.49973 0.406469 0.49973 0.493885 0.903854 0.743598 0.897533 0.579474 0.204224 0.406469 0.49973 0.73773 0.203101 0.545409 0.08229678 0.601575 0.129172 0.443088 0.522881 0.579474 0.204224 0.73773 0.203101 0.443088 0.522881 0.72936 0.392173 0.443088 0.522881 0.784498 0.320927 0.493885 0.903854 0.443088 0.522881 0.743598 0.897533 0.743598 0.897533 0.443088 0.522881 0.891658 0.958328 0.443088 0.522881 0.601575 0.129172 0.579474 0.204224 0.04268079 0.400175 0.01632428 0.596639 0.406469 0.49973 0.406469 0.49973 0.01632428 0.596639 0.09036606 0.750338 0.148286 0.210906 0.04268079 0.400175 0.406469 0.49973 0.09036606 0.750338 0.01632428 0.596639 0.443088 0.522881 0.443088 0.522881 0.01632428 0.596639 0.04268079 0.400175 0.406469 0.49973 0.09036606 0.750338 0.239995 0.884342 0.148286 0.210906 0.406469 0.49973 0.309067 0.102674 0.309067 0.102674 0.406469 0.49973 0.39229 0.141909 0.39229 0.141909 0.406469 0.49973 0.545409 0.08229678 0.493885 0.903854 0.406469 0.49973 0.239995 0.884342 0.443088 0.522881 0.239995 0.884342 0.09036606 0.750338 0.443088 0.522881 0.493885 0.903854 0.239995 0.884342 0.04268079 0.400175 0.148286 0.210906 0.443088 0.522881 0.443088 0.522881 0.148286 0.210906 0.309067 0.102674 0.39229 0.141909 0.545409 0.08229678 0.443088 0.522881 0.443088 0.522881 0.309067 0.102674 0.39229 0.141909</float_array>
+          <technique_common>
+            <accessor source="#Mesh0-mesh-map-0-array" count="252" stride="2">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Mesh0-mesh-vertices">
+          <input semantic="POSITION" source="#Mesh0-mesh-positions"/>
+        </vertices>
+        <triangles material="wingMt-material" count="84">
+          <input semantic="VERTEX" source="#Mesh0-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#Mesh0-mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#Mesh0-mesh-map-0" offset="2" set="0"/>
+          <p>0 0 0 1 1 1 2 2 2 2 2 3 1 1 4 3 3 5 2 2 6 3 3 7 4 4 8 2 2 9 5 5 10 6 6 11 2 2 12 6 6 13 7 7 14 7 7 15 0 0 16 2 2 17 8 8 18 9 9 19 2 2 20 10 10 21 11 11 22 2 2 23 5 5 24 2 2 25 11 11 26 3 3 27 1 1 28 12 12 29 7 7 30 6 6 31 12 12 32 0 0 33 7 7 34 12 12 35 4 4 36 3 3 37 12 12 38 5 5 39 11 11 40 12 12 41 13 13 42 10 10 43 2 2 44 14 14 45 2 2 46 15 15 47 15 15 48 2 2 49 4 4 50 2 2 51 9 9 52 13 13 53 0 0 54 12 12 55 1 1 56 15 15 57 4 4 58 12 12 59 13 13 60 9 9 61 12 12 62 12 12 63 9 9 64 8 8 65 12 12 66 11 11 67 10 10 68 6 6 69 5 5 70 12 12 71 12 12 72 14 14 73 15 15 74 13 13 75 12 12 76 10 10 77 16 16 78 17 17 79 2 2 80 2 2 81 18 18 82 16 16 83 2 2 84 17 17 85 19 19 86 19 19 87 20 20 88 2 2 89 19 19 90 17 17 91 12 12 92 12 12 93 17 17 94 16 16 95 20 20 96 19 19 97 12 12 98 2 2 99 14 14 100 18 18 101 2 2 102 20 20 103 21 21 104 22 22 105 8 8 106 2 2 107 2 2 108 21 21 109 22 22 110 12 12 111 16 16 112 18 18 113 20 20 114 12 12 115 21 21 116 21 21 117 12 12 118 22 22 119 22 22 120 12 12 121 8 8 122 14 14 123 12 12 124 18 18 125 23 23 126 24 24 127 25 25 128 26 26 129 27 27 130 25 25 131 28 28 132 25 25 133 27 27 134 29 29 135 23 23 136 25 25 137 26 26 138 25 25 139 24 24 140 30 30 141 29 29 142 25 25 143 31 31 144 32 32 145 25 25 146 25 25 147 33 33 148 34 34 149 25 25 150 32 32 151 35 35 152 31 31 153 25 25 154 28 28 155 26 26 156 24 24 157 36 36 158 31 31 159 28 28 160 36 36 161 36 36 162 28 28 163 27 27 164 36 36 165 24 24 166 23 23 167 26 26 168 36 36 169 27 27 170 36 36 171 23 23 172 29 29 173 35 35 174 32 32 175 36 36 176 37 37 177 33 33 178 25 25 179 25 25 180 38 38 181 30 30 182 37 37 183 25 25 184 35 35 185 34 34 186 33 33 187 36 36 188 37 37 189 35 35 190 36 36 191 31 31 192 36 36 193 32 32 194 38 38 195 36 36 196 30 30 197 30 30 198 36 36 199 29 29 200 36 36 201 33 33 202 37 37 203 39 39 204 40 40 205 25 25 206 25 25 207 40 40 208 41 41 209 42 42 210 39 39 211 25 25 212 41 41 213 40 40 214 36 36 215 36 36 216 40 40 217 39 39 218 25 25 219 41 41 220 43 43 221 42 42 222 25 25 223 44 44 224 44 44 225 25 25 226 45 45 227 45 45 228 25 25 229 34 34 230 38 38 231 25 25 232 43 43 233 36 36 234 43 43 235 41 41 236 36 36 237 38 38 238 43 43 239 39 39 240 42 42 241 36 36 242 36 36 243 42 42 244 44 44 245 45 45 246 34 34 247 36 36 248 36 36 249 44 44 250 45 45 251</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_controllers>
+    <controller id="Armature_Mesh0-skin" name="Armature">
+      <skin source="#Mesh0-mesh">
+        <bind_shape_matrix>1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</bind_shape_matrix>
+        <source id="Armature_Mesh0-skin-joints">
+          <Name_array id="Armature_Mesh0-skin-joints-array" count="6">wing_l2 wing_l3 wing_l1 wing_r3 wing_r1 wing_r2</Name_array>
+          <technique_common>
+            <accessor source="#Armature_Mesh0-skin-joints-array" count="6" stride="1">
+              <param name="JOINT" type="name"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Armature_Mesh0-skin-bind_poses">
+          <float_array id="Armature_Mesh0-skin-bind_poses-array" count="96">1 -5.97355e-6 0 -2.222953 0 0 1 -3.205364 -5.97355e-6 -1 0 9.724093 0 0 0 1 1 -7.63109e-6 0 -2.222923 0 0 1 -3.205378 -7.63109e-6 -1 0 13.03915 0 0 0 1 1 -2.93477e-6 0 -2.222981 0 0 1 -3.205339 -2.93477e-6 -1 0 3.646549 0 0 0 1 1 -5.40809e-6 0 2.223084 0 0 1 -3.205387 -5.40809e-6 -1 0 13.03916 0 0 0 1 1 -7.11772e-7 0 2.223005 0 0 1 -3.205348 -7.11772e-7 -1 0 3.646543 0 0 0 1 1 -3.75055e-6 0 2.223046 0 0 1 -3.205374 -3.75055e-6 -1 0 9.724101 0 0 0 1</float_array>
+          <technique_common>
+            <accessor source="#Armature_Mesh0-skin-bind_poses-array" count="6" stride="16">
+              <param name="TRANSFORM" type="float4x4"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="Armature_Mesh0-skin-weights">
+          <float_array id="Armature_Mesh0-skin-weights-array" count="76">0.09999996 0.9 1 0.51 0.49 1 0.09999996 0.9 0.4 0.6 0.3 0.7 0.2 0.8 1 0.9 0.09999996 0.7 0.3 0.5 0.5 0.51 0.49 0.8 0.2 0.5 0.5 0.4 0.6 1 1 1 1 1 0.09999996 0.9 0.5 0.5 1 1 0.49 0.51 0.9 0.09999996 0.8 0.2 0.7 0.3 0.9 0.09999996 0.6 0.4 0.6 0.4 0.5 0.5 0.09999996 0.9 1 0.3 0.7 0.49 0.51 0.2 0.8 0.5 0.5 1 1 1 1 1 0.9 0.09999996 0.5 0.5</float_array>
+          <technique_common>
+            <accessor source="#Armature_Mesh0-skin-weights-array" count="76" stride="1">
+              <param name="WEIGHT" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <joints>
+          <input semantic="JOINT" source="#Armature_Mesh0-skin-joints"/>
+          <input semantic="INV_BIND_MATRIX" source="#Armature_Mesh0-skin-bind_poses"/>
+        </joints>
+        <vertex_weights count="46">
+          <input semantic="JOINT" source="#Armature_Mesh0-skin-joints" offset="0"/>
+          <input semantic="WEIGHT" source="#Armature_Mesh0-skin-weights" offset="1"/>
+          <vcount>2 1 2 1 2 2 2 2 1 2 2 2 2 2 2 2 1 1 1 1 1 2 2 1 1 2 2 2 2 2 2 2 2 2 1 2 2 2 2 1 1 1 1 1 2 2 </vcount>
+          <v>0 0 1 1 1 2 0 3 2 4 1 5 0 6 1 7 0 8 1 9 0 10 1 11 0 12 1 13 0 14 0 15 1 16 0 17 1 18 0 19 1 20 0 21 2 22 0 23 1 24 0 25 2 26 0 27 1 28 2 29 2 30 2 31 2 32 2 33 0 34 2 35 0 36 2 37 3 38 3 39 4 40 5 41 3 42 5 43 3 44 5 45 3 46 5 47 3 48 5 49 3 50 5 51 3 52 5 53 3 54 5 55 3 56 5 57 5 58 3 59 5 60 4 61 5 62 3 63 5 64 4 65 5 66 4 67 4 68 4 69 4 70 4 71 4 72 5 73 4 74 5 75</v>
+        </vertex_weights>
+      </skin>
+    </controller>
+  </library_controllers>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="Armature" name="Armature" type="NODE">
+        <matrix sid="transform">1 0 0 0 0 7.54979e-8 -1 0 0 1 7.54979e-8 0 0 0 0 1</matrix>
+        <node id="Armature_root" name="root" sid="root" type="JOINT">
+          <matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix>
+          <node id="Armature_skl_root" name="skl_root" sid="skl_root" type="JOINT">
+            <matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix>
+            <node id="Armature_wing_l1" name="wing_l1" sid="wing_l1" type="JOINT">
+              <matrix sid="transform">1 0 -2.93477e-6 2.222991 0 0.9999999 0 3.205339 2.93477e-6 0 1 -3.646543 0 0 0 1</matrix>
+              <node id="Armature_wing_l2" name="wing_l2" sid="wing_l2" type="JOINT">
+                <matrix sid="transform">1 0 -3.03878e-6 1.66893e-6 0 1 0 2.5034e-5 3.03878e-6 0 1 -6.077537 0 0 0 1</matrix>
+                <node id="Armature_wing_l3" name="wing_l3" sid="wing_l3" type="JOINT">
+                  <matrix sid="transform">1 0 -1.65753e-6 -8.82149e-6 0 1 0 1.40667e-5 1.65753e-6 0 1 -3.315051 0 0 0 1</matrix>
+                  <extra>
+                    <technique profile="blender">
+                      <roll sid="roll" type="float">-7.63109e-6</roll>
+                      <tip_x sid="tip_x" type="float">0</tip_x>
+                      <tip_y sid="tip_y" type="float">3.315051</tip_y>
+                      <tip_z sid="tip_z" type="float">0</tip_z>
+                    </technique>
+                  </extra>
+                </node>
+                <extra>
+                  <technique profile="blender">
+                    <roll sid="roll" type="float">-5.97355e-6</roll>
+                    <tip_x sid="tip_x" type="float">0</tip_x>
+                    <tip_y sid="tip_y" type="float">3.315051</tip_y>
+                    <tip_z sid="tip_z" type="float">0</tip_z>
+                  </technique>
+                </extra>
+              </node>
+              <extra>
+                <technique profile="blender">
+                  <roll sid="roll" type="float">-2.93477e-6</roll>
+                  <tip_x sid="tip_x" type="float">0</tip_x>
+                  <tip_y sid="tip_y" type="float">3.315051</tip_y>
+                  <tip_z sid="tip_z" type="float">0</tip_z>
+                </technique>
+              </extra>
+            </node>
+            <node id="Armature_wing_r1" name="wing_r1" sid="wing_r1" type="JOINT">
+              <matrix sid="transform">1 0 -7.11772e-7 -2.223002 0 1 0 3.205348 7.11772e-7 0 1 -3.646545 0 0 0 1</matrix>
+              <node id="Armature_wing_r2" name="wing_r2" sid="wing_r2" type="JOINT">
+                <matrix sid="transform">1 0 -3.03878e-6 -1.16825e-5 0 0.9999999 0 2.55108e-5 3.03878e-6 0 1 -6.077564 0 0 0 1</matrix>
+                <node id="Armature_wing_r3" name="wing_r3" sid="wing_r3" type="JOINT">
+                  <matrix sid="transform">1 0 -1.65753e-6 -1.64509e-5 0 1 0 1.35899e-5 1.65753e-6 0 1 -3.315067 0 0 0 1</matrix>
+                  <extra>
+                    <technique profile="blender">
+                      <roll sid="roll" type="float">-5.40809e-6</roll>
+                      <tip_x sid="tip_x" type="float">0</tip_x>
+                      <tip_y sid="tip_y" type="float">3.315051</tip_y>
+                      <tip_z sid="tip_z" type="float">0</tip_z>
+                    </technique>
+                  </extra>
+                </node>
+                <extra>
+                  <technique profile="blender">
+                    <roll sid="roll" type="float">-3.75055e-6</roll>
+                    <tip_x sid="tip_x" type="float">0</tip_x>
+                    <tip_y sid="tip_y" type="float">3.315051</tip_y>
+                    <tip_z sid="tip_z" type="float">0</tip_z>
+                  </technique>
+                </extra>
+              </node>
+              <extra>
+                <technique profile="blender">
+                  <roll sid="roll" type="float">-7.11772e-7</roll>
+                  <tip_x sid="tip_x" type="float">0</tip_x>
+                  <tip_y sid="tip_y" type="float">3.315051</tip_y>
+                  <tip_z sid="tip_z" type="float">0</tip_z>
+                </technique>
+              </extra>
+            </node>
+            <extra>
+              <technique profile="blender">
+                <tip_x sid="tip_x" type="float">0</tip_x>
+                <tip_y sid="tip_y" type="float">3.315051</tip_y>
+                <tip_z sid="tip_z" type="float">0</tip_z>
+              </technique>
+            </extra>
+          </node>
+          <extra>
+            <technique profile="blender">
+              <tip_x sid="tip_x" type="float">0</tip_x>
+              <tip_y sid="tip_y" type="float">3.315051</tip_y>
+              <tip_z sid="tip_z" type="float">0</tip_z>
+            </technique>
+          </extra>
+        </node>
+        <node id="Mesh0" name="Mesh0" type="NODE">
+          <matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix>
+          <instance_controller url="#Armature_Mesh0-skin">
+            <skeleton>#Armature_root</skeleton>
+            <bind_material>
+              <technique_common>
+                <instance_material symbol="wingMt-material" target="#wingMt-material">
+                  <bind_vertex_input semantic="Mesh0-geometry-TEXCOORD" input_semantic="TEXCOORD" input_set="0"/>
+                </instance_material>
+              </technique_common>
+            </bind_material>
+          </instance_controller>
+        </node>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>

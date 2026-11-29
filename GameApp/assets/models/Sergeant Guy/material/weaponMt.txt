@@ -1,0 +1,684 @@
+{
+  "MaterialParams": {
+    "SelectionColor": {
+      "X": 0.5,
+      "Y": 0.5,
+      "Z": 0.0,
+      "W": 0.05
+    },
+    "Flags": 17,
+    "FragmentFlags": 20,
+    "MaterialShader": null,
+    "TextureCoords": [
+      {
+        "Flags": 1,
+        "TransformType": 0,
+        "MappingType": 4,
+        "ReferenceCameraIndex": -1,
+        "Scale": {
+          "X": 1.0,
+          "Y": 1.0
+        },
+        "Rotation": 0.0,
+        "Translation": {
+          "X": 0.0,
+          "Y": 0.0
+        }
+      },
+      {
+        "Flags": 1,
+        "TransformType": 0,
+        "MappingType": 2,
+        "ReferenceCameraIndex": 0,
+        "Scale": {
+          "X": 1.0,
+          "Y": 1.0
+        },
+        "Rotation": 0.0,
+        "Translation": {
+          "X": 0.0,
+          "Y": 0.0
+        }
+      },
+      {
+        "Flags": 1,
+        "TransformType": 0,
+        "MappingType": 0,
+        "ReferenceCameraIndex": 0,
+        "Scale": {
+          "X": 1.0,
+          "Y": 1.0
+        },
+        "Rotation": 0.0,
+        "Translation": {
+          "X": 0.0,
+          "Y": 0.0
+        }
+      }
+    ],
+    "LightSetIndex": 0,
+    "FogIndex": 0,
+    "EmissionColor": {
+      "R": 255,
+      "G": 255,
+      "B": 255,
+      "A": 0
+    },
+    "AmbientColor": {
+      "R": 255,
+      "G": 0,
+      "B": 0,
+      "A": 0
+    },
+    "DiffuseColor": {
+      "R": 255,
+      "G": 255,
+      "B": 255,
+      "A": 255
+    },
+    "Specular0Color": {
+      "R": 255,
+      "G": 255,
+      "B": 255,
+      "A": 0
+    },
+    "Specular1Color": {
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "A": 0
+    },
+    "Constant0Color": {
+      "R": 21,
+      "G": 21,
+      "B": 21,
+      "A": 255
+    },
+    "Constant1Color": {
+      "R": 40,
+      "G": 40,
+      "B": 40,
+      "A": 255
+    },
+    "Constant2Color": {
+      "R": 21,
+      "G": 1,
+      "B": 1,
+      "A": 255
+    },
+    "Constant3Color": {
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "A": 255
+    },
+    "Constant4Color": {
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "A": 255
+    },
+    "Constant5Color": {
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "A": 255
+    },
+    "BlendColor": {
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "A": 255
+    },
+    "ColorScale": 1.0,
+    "RenderLayer": 0,
+    "FresnelSelector": 0,
+    "BumpMode": 0,
+    "BumpTexture": 2,
+    "PolygonOffsetUnit": 0.0,
+    "LUTDist0TableName": "bmd_koopa_lb",
+    "LUTDist1TableName": "bmd_koopa_lb",
+    "LUTFresnelTableName": null,
+    "LUTReflecRTableName": "bmd_koopa_lb",
+    "LUTReflecGTableName": null,
+    "LUTReflecBTableName": null,
+    "LUTDist0SamplerName": "shadow",
+    "LUTDist1SamplerName": "shadow",
+    "LUTFresnelSamplerName": null,
+    "LUTReflecRSamplerName": "lb_02",
+    "LUTReflecGSamplerName": null,
+    "LUTReflecBSamplerName": null,
+    "ShaderReference": "0@DefaultShader",
+    "ModelReference": "weaponMt@heyfar_body01a",
+    "MetaData": [
+      {
+        "Type": 0,
+        "Values": [
+          1
+        ],
+        "Name": "$shadowmap"
+      }
+    ],
+    "LUTInputAbsolute": {
+      "Dist0": false,
+      "Dist1": false,
+      "Specular": false,
+      "Fresnel": false,
+      "ReflecR": false,
+      "ReflecG": false,
+      "ReflecB": false
+    },
+    "LUTInputSelection": {
+      "Dist0": 0,
+      "Dist1": 3,
+      "Specular": 0,
+      "Fresnel": 0,
+      "ReflecR": 0,
+      "ReflecG": 0,
+      "ReflecB": 0
+    },
+    "LUTInputScale": {
+      "Dist0": 0,
+      "Dist1": 3,
+      "Specular": 0,
+      "Fresnel": 0,
+      "ReflecR": 0,
+      "ReflecG": 0,
+      "ReflecB": 7
+    },
+    "TexEnvStages": [
+      {
+        "Source": {
+          "Color": [
+            "FragmentSecondaryColor",
+            "Texture2",
+            "FragmentPrimaryColor"
+          ],
+          "Alpha": [
+            "PrimaryColor",
+            "Texture1",
+            "Constant"
+          ]
+        },
+        "Operand": {
+          "Color": [
+            "Color",
+            "Color",
+            "Color"
+          ],
+          "Alpha": [
+            "Alpha",
+            "Alpha",
+            "Alpha"
+          ]
+        },
+        "Combiner": {
+          "Color": "Modulate",
+          "Alpha": "Modulate"
+        },
+        "Color": {
+          "R": 21,
+          "G": 21,
+          "B": 21,
+          "A": 255
+        },
+        "Scale": {
+          "Color": "One",
+          "Alpha": "One"
+        },
+        "UpdateColorBuffer": false,
+        "UpdateAlphaBuffer": false,
+        "Constant": 0,
+        "IsColorPassThrough": false,
+        "IsAlphaPassThrough": false
+      },
+      {
+        "Source": {
+          "Color": [
+            "Previous",
+            "FragmentPrimaryColor",
+            "Constant"
+          ],
+          "Alpha": [
+            "Previous",
+            "Texture1",
+            "Texture1"
+          ]
+        },
+        "Operand": {
+          "Color": [
+            "Color",
+            "Color",
+            "Color"
+          ],
+          "Alpha": [
+            "Alpha",
+            "Alpha",
+            "Alpha"
+          ]
+        },
+        "Combiner": {
+          "Color": "MultAdd",
+          "Alpha": "Replace"
+        },
+        "Color": {
+          "R": 21,
+          "G": 1,
+          "B": 1,
+          "A": 255
+        },
+        "Scale": {
+          "Color": "One",
+          "Alpha": "One"
+        },
+        "UpdateColorBuffer": false,
+        "UpdateAlphaBuffer": false,
+        "Constant": 2,
+        "IsColorPassThrough": false,
+        "IsAlphaPassThrough": true
+      },
+      {
+        "Source": {
+          "Color": [
+            "Texture1",
+            "Previous",
+            "Constant"
+          ],
+          "Alpha": [
+            "Previous",
+            "Texture1",
+            "Texture1"
+          ]
+        },
+        "Operand": {
+          "Color": [
+            "Color",
+            "Color",
+            "Color"
+          ],
+          "Alpha": [
+            "Alpha",
+            "Alpha",
+            "Alpha"
+          ]
+        },
+        "Combiner": {
+          "Color": "Interpolate",
+          "Alpha": "Replace"
+        },
+        "Color": {
+          "R": 40,
+          "G": 40,
+          "B": 40,
+          "A": 255
+        },
+        "Scale": {
+          "Color": "One",
+          "Alpha": "One"
+        },
+        "UpdateColorBuffer": false,
+        "UpdateAlphaBuffer": false,
+        "Constant": 1,
+        "IsColorPassThrough": false,
+        "IsAlphaPassThrough": true
+      },
+      {
+        "Source": {
+          "Color": [
+            "Previous",
+            "Constant",
+            "Texture1"
+          ],
+          "Alpha": [
+            "Previous",
+            "Texture1",
+            "Texture1"
+          ]
+        },
+        "Operand": {
+          "Color": [
+            "Color",
+            "Color",
+            "Color"
+          ],
+          "Alpha": [
+            "Alpha",
+            "Alpha",
+            "Alpha"
+          ]
+        },
+        "Combiner": {
+          "Color": "Add",
+          "Alpha": "Replace"
+        },
+        "Color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "A": 255
+        },
+        "Scale": {
+          "Color": "One",
+          "Alpha": "One"
+        },
+        "UpdateColorBuffer": false,
+        "UpdateAlphaBuffer": false,
+        "Constant": 3,
+        "IsColorPassThrough": false,
+        "IsAlphaPassThrough": true
+      },
+      {
+        "Source": {
+          "Color": [
+            "Texture0",
+            "Constant",
+            "Constant"
+          ],
+          "Alpha": [
+            "Previous",
+            "Constant",
+            "Constant"
+          ]
+        },
+        "Operand": {
+          "Color": [
+            "OneMinusColor",
+            "Alpha",
+            "Color"
+          ],
+          "Alpha": [
+            "Alpha",
+            "Alpha",
+            "Alpha"
+          ]
+        },
+        "Combiner": {
+          "Color": "Modulate",
+          "Alpha": "Replace"
+        },
+        "Color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "A": 255
+        },
+        "Scale": {
+          "Color": "One",
+          "Alpha": "One"
+        },
+        "UpdateColorBuffer": true,
+        "UpdateAlphaBuffer": false,
+        "Constant": 11,
+        "IsColorPassThrough": false,
+        "IsAlphaPassThrough": true
+      },
+      {
+        "Source": {
+          "Color": [
+            "Constant",
+            "PreviousBuffer",
+            "Previous"
+          ],
+          "Alpha": [
+            "Previous",
+            "Texture0",
+            "Constant"
+          ]
+        },
+        "Operand": {
+          "Color": [
+            "Color",
+            "Color",
+            "Color"
+          ],
+          "Alpha": [
+            "Alpha",
+            "Alpha",
+            "Alpha"
+          ]
+        },
+        "Combiner": {
+          "Color": "Interpolate",
+          "Alpha": "Replace"
+        },
+        "Color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "A": 255
+        },
+        "Scale": {
+          "Color": "One",
+          "Alpha": "One"
+        },
+        "UpdateColorBuffer": false,
+        "UpdateAlphaBuffer": false,
+        "Constant": 11,
+        "IsColorPassThrough": false,
+        "IsAlphaPassThrough": true
+      }
+    ],
+    "TexEnvBufferColor": {
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "A": 255
+    },
+    "BlendMode": 0,
+    "ColorOperation": {
+      "FragOpMode": "Default",
+      "BlendMode": "Blend"
+    },
+    "BlendFunction": {
+      "ColorEquation": "FuncAdd",
+      "AlphaEquation": "FuncAdd",
+      "ColorSrcFunc": "One",
+      "ColorDstFunc": "Zero",
+      "AlphaSrcFunc": "One",
+      "AlphaDstFunc": "Zero"
+    },
+    "LogicalOperation": 0,
+    "AlphaTest": {
+      "Enabled": false,
+      "Function": "Always",
+      "Reference": 0
+    },
+    "StencilTest": {
+      "Enabled": false,
+      "Function": "Never",
+      "BufferMask": 255,
+      "Reference": 0,
+      "Mask": 255
+    },
+    "StencilOperation": {
+      "FailOp": 0,
+      "ZFailOp": 0,
+      "ZPassOp": 0
+    },
+    "DepthColorMask": {
+      "Enabled": true,
+      "DepthFunc": "Less",
+      "RedWrite": true,
+      "GreenWrite": true,
+      "BlueWrite": true,
+      "AlphaWrite": true,
+      "DepthWrite": true
+    },
+    "FaceCulling": 2,
+    "ColorBufferRead": false,
+    "ColorBufferWrite": true,
+    "StencilBufferRead": false,
+    "StencilBufferWrite": false,
+    "DepthBufferRead": true,
+    "DepthBufferWrite": true,
+    "TextureSources": [
+      0.0,
+      4.0,
+      0.0,
+      0.0
+    ],
+    "IsFragmentLightingEnabled": true,
+    "TranslucencyKind": 0,
+    "TexCoordConfig": 0,
+    "Constant0Assignment": 0,
+    "Constant1Assignment": 2,
+    "Constant2Assignment": 1,
+    "Constant3Assignment": 3,
+    "Constant4Assignment": 11,
+    "Constant5Assignment": 11,
+    "IsPolygonOffsetEnabled": false,
+    "IsFogEnabled": true,
+    "IsVertexLightingEnabled": false,
+    "IsHemiSphereLightingEnabled": false,
+    "IsHemiSphereOcclusionEnabled": false,
+    "IsClampHighLightEnabled": false,
+    "IsLUTDist0Enabled": true,
+    "IsLUTDist1Enabled": false,
+    "IsLUTGeoFactorEnabled": false,
+    "Name": "weaponMt@heyfar_body01a",
+    "VtxShaderUniforms": {
+      "11": {
+        "X": 1.0,
+        "Y": -0.0,
+        "Z": 0.0,
+        "W": 0.0
+      },
+      "12": {
+        "X": 0.0,
+        "Y": 1.0,
+        "Z": 0.0,
+        "W": 0.0
+      },
+      "13": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 1.0,
+        "W": 0.0
+      },
+      "14": {
+        "X": 1.0,
+        "Y": -0.0,
+        "Z": 0.0,
+        "W": 0.0
+      },
+      "15": {
+        "X": 0.0,
+        "Y": 1.0,
+        "Z": 0.0,
+        "W": 0.0
+      },
+      "16": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 1.0,
+        "W": 0.0
+      },
+      "17": {
+        "X": 1.0,
+        "Y": -0.0,
+        "Z": 0.0,
+        "W": 0.0
+      },
+      "18": {
+        "X": 0.0,
+        "Y": 1.0,
+        "Z": 0.0,
+        "W": 0.0
+      },
+      "19": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "W": 0.0
+      },
+      "10": {
+        "X": 0.0,
+        "Y": 4.0,
+        "Z": 0.0,
+        "W": 0.0
+      },
+      "20": {
+        "X": 1.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "W": 1.0
+      },
+      "21": {
+        "X": 1.0,
+        "Y": 1.0,
+        "Z": 1.0,
+        "W": 1.0
+      }
+    },
+    "GeoShaderUniforms": {}
+  },
+  "PokemonUserBooleans": {
+    "IsLightEnabled": false,
+    "IsRimEnabled": false,
+    "IsPhongEnabled": false,
+    "IsInverseLightEnabled": false
+  },
+  "BcresShaderParams": [],
+  "BcresDepthFlags": 3,
+  "BcresUserData": [],
+  "Texture0": null,
+  "Texture1": null,
+  "Texture2": null,
+  "TextureMappers": [
+    {
+      "SamplerType": 2,
+      "MagFilter": 1,
+      "MinFilter": 3,
+      "MinLOD": 0,
+      "LODBias": 0.0,
+      "BorderColor": {
+        "R": 255,
+        "G": 255,
+        "B": 255,
+        "A": 255
+      },
+      "WrapU": 1,
+      "WrapV": 1
+    },
+    {
+      "SamplerType": 1,
+      "MagFilter": 1,
+      "MinFilter": 3,
+      "MinLOD": 0,
+      "LODBias": 0.0,
+      "BorderColor": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "A": 255
+      },
+      "WrapU": 2,
+      "WrapV": 2
+    },
+    {
+      "SamplerType": 1,
+      "MagFilter": 1,
+      "MinFilter": 3,
+      "MinLOD": 0,
+      "LODBias": 0.0,
+      "BorderColor": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "A": 255
+      },
+      "WrapU": 2,
+      "WrapV": 2
+    }
+  ],
+  "Texture0Name": "shadowmap",
+  "Texture1Name": "ml3_ref_00011",
+  "Texture2Name": "hayfar_body01a",
+  "EnabledTextures": [
+    true,
+    true,
+    true,
+    false
+  ],
+  "Name": "weaponMt"
+}

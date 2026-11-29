@@ -15,8 +15,13 @@ public:
 	void setRotateSpeed(float newSpeed) { rotateSpeed = newSpeed; }
 
 	void updateUnitVectors(float yawAngle, float pitchAngle, float rollAngle);
+
 	void setAngle(int2 mouseDeltas, Skateboard::TimeManager* time);
+	void setAngle(int2 mouseDeltas);
+
 	void updatePosition(char direction, Skateboard::TimeManager* time);
+	void updatePosition(char direction);
+
 
 private:
 	float3 position = { 0.f,0.f,0.f };
@@ -28,5 +33,7 @@ private:
 
 	float moveSpeed = 10.f;
 	float rotateSpeed = 15.f;
+
+	const float moveConst = 0.1f;
 };
 

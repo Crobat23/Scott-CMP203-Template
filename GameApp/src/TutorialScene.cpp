@@ -65,18 +65,46 @@ TutorialScene::TutorialScene(const std::string& name):
 	AssetManager::LoadTexture(L"assets/skybox_cube.dds", "Sky");
 
 	//Load Models
+
+	pvtGoomp.setFolderName("Goomp");
+	sgtGuy.setFolderName("Sergeant Guy");
+	cplParaplonk.setFolderName("Paraplonk");
+
 	if (objLoader.LoadFile("./assets/models/Crate.obj"))
 	{
 		crateMesh = objLoader.LoadedMeshes[0];
-		meshSetup(crateMesh, crateData);
+		meshSetup(crateMesh, crateData, "");
 	}
 	else std::cout << "Crate load failed";
-	if (objLoader.LoadFile("./assets/models/Choomba.obj"))
+
+	if (objLoader.LoadFile("./assets/models/Goomp/PvtGoomp.obj"))
 	{
-		choombahMesh = objLoader.LoadedMeshes[1];
-		meshSetup(choombahMesh, choombahData);
+		for (int i = 0; i < objLoader.LoadedMeshes.size(); i++)
+		{
+			pvtGoomp.loadFromMesh(objLoader.LoadedMeshes[i]);
+		}
 	}
-	else std::cout << "Choombah load failed";
+	else std::cout << "Goomp load failed";
+
+
+	if (objLoader.LoadFile("./assets/models/Sergeant Guy/SgtGuy.obj"))
+	{
+		for (int i = 0; i < objLoader.LoadedMeshes.size(); i++)
+		{
+			sgtGuy.loadFromMesh(objLoader.LoadedMeshes[i]);
+		}
+	}
+	else std::cout << "Guy load failed";
+
+
+	if (objLoader.LoadFile("./assets/models/Paraplonk/CplParaplonk.obj"))
+	{
+		for (int i = 0; i < objLoader.LoadedMeshes.size(); i++)
+		{
+			cplParaplonk.loadFromMesh(objLoader.LoadedMeshes[i]);
+		}
+	}
+	else std::cout << "Paraplonk load failed";
 
 	//Setup Room
 	std::vector<float3> roomColours = { float3(0.f,0.f,1.f), float3(0.f,1.f,0.f), float3(1.f,0.f,0.f), float3(1.f,0.f,1.f), float3(1.f,1.f,1.f), float3(0.5f,0.5f,0.5f) };
@@ -110,6 +138,7 @@ void TutorialScene::OnHandleInput(Skateboard::TimeManager* time)
 	else if (Input::IsKeyDown(Keys::sc_s)) camera1.updatePosition('S', time);
 	else if (Input::IsKeyDown(Keys::sc_a)) camera1.updatePosition('A', time);
 	else if (Input::IsKeyDown(Keys::sc_d)) camera1.updatePosition('D', time);
+
 
 	if (Input::IsMouseButtonDown(MouseBtn::mb_RightButton))
 	{
@@ -179,9 +208,12 @@ void TutorialScene::OnRender()
 		shapeLibrary.drawTriangle(Renderer, float4(1.0f, 1.0f, 0.0f, 0.5f), triangleScale, float3(triangleTransform[0], triangleTransform[1], triangleTransform[2]), triangleRotate);
 	}
 
-	Renderer.DrawVertices(crateMesh.Vertices.data(), crateMesh.Vertices.size(), crateMesh.Indices.data(), crateMesh.Indices.size(), &crateData);
-	Renderer.DrawVertices(choombahMesh.Vertices.data(), choombahMesh.Vertices.size(), choombahMesh.Indices.data(), choombahMesh.Indices.size(), &choombahData);
-
+	if (renderEliteTrio)
+	{
+		if (renderGoomp) pvtGoomp.render(Renderer);
+		if (renderGuy) sgtGuy.render(Renderer);
+		if (renderPara) cplParaplonk.render(Renderer);
+	}
 	Renderer.End();
 }
 
@@ -196,7 +228,7 @@ void TutorialScene::renderSkybox()
 	Renderer.SetPipelineFlags(CMP203::DEPTH_TEST);
 }
 
-void TutorialScene::meshSetup(objl::Mesh& mesh, CMP203::InstanceData& data)
+void TutorialScene::meshSetup(objl::Mesh& mesh, CMP203::InstanceData& data, std::string subFolder)
 {
 	std::reverse(mesh.Indices.begin(), mesh.Indices.end());
 	for (int i = 0; i < mesh.Vertices.size(); i++)
@@ -204,11 +236,21 @@ void TutorialScene::meshSetup(objl::Mesh& mesh, CMP203::InstanceData& data)
 		mesh.Vertices.at(i).Normal *= -1;
 		mesh.Vertices.at(i).UV.y = 1 - mesh.Vertices.at(i).UV.y;
 	}
-	std::string fileLocation = "./assets/models/" + mesh.MeshMaterial.name + ".dds";
+	std::string fileLocation = "./assets/models/" + subFolder + mesh.MeshMaterial.map_Kd;
+
+	// Removes .png and replaces it with .dds to ensure correct files are loaded.
+	for (int i = 0; i < 4; i++)
+		fileLocation.pop_back();
+	fileLocation = fileLocation + ".dds";
+
+	//convert string to Lstring so it reads correctly.
 	std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>> converter;
 	std::wstring wide = converter.from_bytes(fileLocation);
-	AssetManager::LoadTexture( wide.data(), mesh.MeshMaterial.name);
-	data.TextureIndex = AssetManager::GetTexture(mesh.MeshMaterial.name)->GetViewIndex();
+
+	if (AssetManager::LoadTexture(wide.data(), mesh.MeshMaterial.name))
+		data.TextureIndex = AssetManager::GetTexture(mesh.MeshMaterial.name)->GetViewIndex();
+	else
+		std::cout << "Failed to load texture" << fileLocation << std::endl;
 }
 
 void TutorialScene::OnEvent(Event& e)
@@ -246,6 +288,64 @@ void TutorialScene::OnImGuiRender()
 	if (ImGui::SliderFloat("Rotation Speed", &cameraRotateSpeed, 5.f, 30.f))
 	{
 		camera1.setRotateSpeed(cameraRotateSpeed);
+	}
+	ImGui::Checkbox("Camera Controller", &enableManualCam);
+	if (enableManualCam) {
+		ImGui::Text("Movement");
+		if (ImGui::ArrowButton("ForwardMove", ImGuiDir_Up)) camera1.updatePosition('W');
+		if (ImGui::ArrowButton("BackMove", ImGuiDir_Down)) camera1.updatePosition('S');
+		if (ImGui::ArrowButton("LeftMove", ImGuiDir_Left)) camera1.updatePosition('A');
+		if (ImGui::ArrowButton("RightMove", ImGuiDir_Right)) camera1.updatePosition('D');
+		ImGui::Text("Rotation");
+		if (ImGui::ArrowButton("UpRot", ImGuiDir_Up)) camera1.setAngle(int2(0, -5));
+		if (ImGui::ArrowButton("DownRot", ImGuiDir_Down)) camera1.setAngle(int2(0, 5));
+		if (ImGui::ArrowButton("LeftRot", ImGuiDir_Left)) camera1.setAngle(int2(-5, 0));
+		if (ImGui::ArrowButton("RightRot", ImGuiDir_Right)) camera1.setAngle(int2(5, 0));
+	}
+
+	ImGui::Checkbox("Elite Trio", &renderEliteTrio);
+	if (renderEliteTrio)
+	{
+		ImGui::Checkbox("Private Goomp", &renderGoomp);
+		if (renderGoomp)
+		{
+			if (ImGui::SliderFloat("Private Goomp scale:", &goompScale, 0.01f, 1.0f) ||
+				ImGui::SliderFloat3("Private Goomp rotation:", goompRotate, 0.0f, 360.0f) ||
+				ImGui::SliderFloat3("Private Goomp position:", goompTransform, -15.0f, 15.0f))
+			{
+				pvtGoomp.setTransform(float3(goompTransform[0], goompTransform[1], goompTransform[2]),
+					float3(goompRotate[0], goompRotate[1], goompRotate[2]),
+					float3(goompScale, goompScale, goompScale));
+			}
+		}
+
+
+		ImGui::Checkbox("Corporal Paraplonk", &renderPara);
+		if (renderPara)
+		{
+			if (ImGui::SliderFloat("Corporal Paraplonk scale:", &paraScale, 0.01f, 1.0f) ||
+				ImGui::SliderFloat3("Corporal Paraplonk rotation:", paraRotate, 0.0f, 360.0f) ||
+				ImGui::SliderFloat3("Corporal Paraplonk position:", paraTransform, -15.0f, 15.0f))
+			{
+				cplParaplonk.setTransform(float3(paraTransform[0], paraTransform[1], paraTransform[2]),
+					float3(paraRotate[0], paraRotate[1], paraRotate[2]),
+					float3(paraScale, paraScale, paraScale));
+			}
+		}
+
+
+		ImGui::Checkbox("Sergeant guy", &renderGuy);
+		if (renderGuy)
+		{
+			if (ImGui::SliderFloat("Sergeant guy scale:", &guyScale, 0.01f, 1.0f) ||
+				ImGui::SliderFloat3("Sergeant guy rotation:", guyRotate, 0.0f, 360.0f) ||
+				ImGui::SliderFloat3("Sergeant guy position:", guyTransform, -15.0f, 15.0f))
+			{
+				sgtGuy.setTransform(float3(guyTransform[0], guyTransform[1], guyTransform[2]),
+					float3(guyRotate[0], guyRotate[1], guyRotate[2]),
+					float3(guyScale, guyScale, guyScale));
+			}
+		}
 	}
 
 	ImGui::Text("Spotlight Controls");

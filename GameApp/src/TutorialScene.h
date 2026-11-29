@@ -11,6 +11,7 @@
 #include "Shapes/Cylinder.h"
 
 #include "OBJ_Loader.h"
+#include "LoadedModel.h"
 
 class TutorialScene : public Skateboard::Scene {
 public:
@@ -26,7 +27,7 @@ public:
 
 
 	void renderSkybox();
-	void meshSetup(objl::Mesh& mesh, CMP203::InstanceData& data);
+	void meshSetup(objl::Mesh& mesh, CMP203::InstanceData& data, std::string subFolder);
 
 private:
 	shapeLibrary shapeLibrary;
@@ -38,6 +39,7 @@ private:
 	Cube skybox;
 
 	newCamera camera1;
+	bool enableManualCam;
 
 	std::vector<CMP203::Light> SceneLights;
 
@@ -45,8 +47,26 @@ private:
 	objl::Mesh crateMesh;
 	CMP203::InstanceData crateData;
 
-	objl::Mesh choombahMesh;
-	CMP203::InstanceData choombahData;
+	//Elite	Trio Setup (OBJ data)
+	LoadedModel pvtGoomp;
+	LoadedModel sgtGuy;
+	LoadedModel cplParaplonk;
+	bool renderEliteTrio = true;
+
+	bool renderGoomp = true;
+	float goompScale = 0.1f;
+	float goompRotate[3] = { 0.f,0.f,0.f };
+	float goompTransform[3] = { 0.f, 0.f, 0.f };
+
+	bool renderGuy = true;
+	float guyScale = 0.1f;
+	float guyRotate[3] = { 0.f,0.f,0.f };
+	float guyTransform[3] = { 0.f, 0.f, 0.f };
+
+	bool renderPara = true;
+	float paraScale = 0.1f;
+	float paraRotate[3] = { 0.f,0.f,0.f };
+	float paraTransform[3] = { 0.f, 0.f, 0.f };
 
 	bool bWireframe = false;
 	CMP203::Renderer203 Renderer;
@@ -75,7 +95,7 @@ private:
 	float handRotate = 0.f;
 	float armTransform[3] = { 0.f,0.f,0.f };
 
-	bool renderCube = true;
+	bool renderCube = false;
 	float cubeScale = 1.f;
 	float cubeRotate[3] = { 0.f,0.f,0.f };
 	float cubeTransform[3] = { 0.f, 0.f, 0.f };
