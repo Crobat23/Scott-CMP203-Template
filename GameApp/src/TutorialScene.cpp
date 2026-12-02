@@ -65,7 +65,7 @@ TutorialScene::TutorialScene(const std::string& name):
 	AssetManager::LoadTexture(L"assets/skybox_cube.dds", "Sky");
 
 	//Load Models
-
+	int counter = 1;
 	pvtGoomp.setFolderName("Goomp");
 	sgtGuy.setFolderName("Sergeant Guy");
 	cplParaplonk.setFolderName("Paraplonk");
@@ -79,8 +79,13 @@ TutorialScene::TutorialScene(const std::string& name):
 
 	if (objLoader.LoadFile("./assets/models/Goomp/PvtGoomp.obj"))
 	{
-		for (int i = 0; i < objLoader.LoadedMeshes.size(); i++)
+		for (counter; counter < objLoader.LoadedMaterials.size(); counter++)
 		{
+			objLoader.LoadedMaterials[counter].name = "g_" + objLoader.LoadedMaterials[counter].name;
+		}
+		for (int i = 0; i < objLoader.LoadedMeshes.size(); i++)
+		{ 
+			objLoader.LoadedMeshes[i].MeshMaterial.name = "g_" + objLoader.LoadedMeshes[i].MeshMaterial.name;
 			pvtGoomp.loadFromMesh(objLoader.LoadedMeshes[i]);
 		}
 	}
@@ -89,8 +94,13 @@ TutorialScene::TutorialScene(const std::string& name):
 
 	if (objLoader.LoadFile("./assets/models/Sergeant Guy/SgtGuy.obj"))
 	{
+		for (counter; counter < objLoader.LoadedMaterials.size(); counter++)
+		{
+			objLoader.LoadedMaterials[counter].name = "s_" + objLoader.LoadedMaterials[counter].name;
+		}
 		for (int i = 0; i < objLoader.LoadedMeshes.size(); i++)
 		{
+			objLoader.LoadedMeshes[i].MeshMaterial.name = "s_" + objLoader.LoadedMeshes[i].MeshMaterial.name;
 			sgtGuy.loadFromMesh(objLoader.LoadedMeshes[i]);
 		}
 	}
@@ -99,8 +109,13 @@ TutorialScene::TutorialScene(const std::string& name):
 
 	if (objLoader.LoadFile("./assets/models/Paraplonk/CplParaplonk.obj"))
 	{
+		for (counter; counter < objLoader.LoadedMaterials.size(); counter++)
+		{
+			objLoader.LoadedMaterials[counter].name = "p_" + objLoader.LoadedMaterials[counter].name;
+		}
 		for (int i = 0; i < objLoader.LoadedMeshes.size(); i++)
 		{
+			objLoader.LoadedMeshes[i].MeshMaterial.name = "p_" + objLoader.LoadedMeshes[i].MeshMaterial.name;
 			cplParaplonk.loadFromMesh(objLoader.LoadedMeshes[i]);
 		}
 	}
